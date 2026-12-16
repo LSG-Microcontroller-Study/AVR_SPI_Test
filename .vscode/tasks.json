@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Arduino Uno: build release",
+      "type": "process",
+      "command": "arduino-cli",
+      "args": ["compile", "--fqbn", "arduino:avr:uno", "${workspaceFolder}"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Arduino Uno: build e upload",
+      "type": "process",
+      "command": "arduino-cli",
+      "args": ["upload", "--fqbn", "arduino:avr:uno", "--port", "${input:arduinoPort}", "${workspaceFolder}"],
+      "dependsOn": "Arduino Uno: build release",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "arduinoPort",
+      "type": "promptString",
+      "description": "Porta seriale di Arduino Uno (es. COM3)"
+    }
+  ]
+}
